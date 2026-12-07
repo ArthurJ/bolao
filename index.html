@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pré-Bolão — Mega da Virada 2026</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --border: #dce5df;
+      --text: #16241c;
+      --muted: #5a6e62;
+      --primary: #0f7a43;
+      --primary-hover: #0b6135;
+      --primary-soft: #e7f5ed;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 45, 28, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.warn {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 122, 67, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) { background: #edf3ef; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
+
+    .gate-box {
+      max-width: 440px;
+      margin: 40px auto;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .kpi .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .participant-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .participant-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .participant-item:last-child { border-bottom: none; }
+
+    .participant-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .participant-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert.warn {
+      background: var(--accent-soft);
+      color: #78350f;
+      border-color: #fde68a;
+    }
+
+    .alert.danger {
+      background: var(--danger-soft);
+      color: #7f1d1d;
+      border-color: #fecaca;
+    }
+
+    .alert.info {
+      background: var(--primary-soft);
+      color: #064e3b;
+      border-color: #bbf7d0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .tab-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active small { color: #d1fae5; }
+
+    .bolao-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+
+    .bolao-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bolao-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .bolao-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    td.num, th.num { text-align: right; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16241c;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Pré-Bolão — Mega da Virada 2026</h1>
+        <p>Informe seu teto de gasto e o otimizador monta bolões oficiais da Caixa.</p>
+      </div>
+      <div class="status-bar" id="statusBar">
+        <span class="badge" id="modeBadge">Conectando...</span>
+        <button class="btn-secondary btn-sm hidden" id="btnRefresh" type="button">Atualizar lista</button>
+        <button class="btn-secondary btn-sm hidden" id="btnToggleSandbox" type="button">Simular localmente</button>
+      </div>
+    </header>
+
+    <!-- Tela de chave da sala (só aparece se não vier ?chave= na URL) -->
+    <div id="gateView" class="card gate-box hidden">
+      <h2>Entrar na sala do pré-bolão</h2>
+      <p class="muted">Digite a chave compartilhada no grupo do WhatsApp para ver os participantes e registrar seu teto.</p>
+      <form id="gateForm">
+        <label for="gateKeyInput">Chave da sala</label>
+        <input id="gateKeyInput" type="password" placeholder="Ex.: sua chave do grupo" required autocomplete="off" />
+        <div id="gateError" class="alert danger hidden" style="margin-top:10px;"></div>
+        <div class="actions-row">
+          <button class="btn-primary" type="submit">Entrar na sala</button>
+          <button class="btn-secondary" id="btnGateSandbox" type="button" style="width:100%;">Apenas simular (modo local)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- App principal -->
+    <div id="appView" class="hidden">
+      <div id="sandboxBanner" class="alert warn hidden">
+        <strong>Modo Simulação Local ativo:</strong> alterações feitas aqui não são salvas na planilha do grupo.
+      </div>
+
+      <div id="closedBanner" class="alert warn hidden">
+        <strong>Inscrições encerradas:</strong> o organizador travou novas entradas. Você ainda pode consultar o plano abaixo.
+      </div>
+
+      <div class="grid">
+        <!-- Coluna esquerda: Cadastro + Lista -->
+        <div>
+          <div class="card">
+            <h2 id="formTitle">Registrar minha participação</h2>
+            <form id="addForm">
+              <div class="form-row">
+                <div>
+                  <label for="inputNome">Nome / Apelido</label>
+                  <input id="inputNome" type="text" maxlength="60" placeholder="Ex.: João Silva" required />
+                </div>
+                <div>
+                  <label for="inputTeto">Teto (R$)</label>
+                  <input id="inputTeto" type="number" min="7" max="100000" step="0.50" placeholder="50" required />
+                </div>
+              </div>
+              <div id="formFeedback" class="alert hidden"></div>
+              <button class="btn-primary" id="btnSubmit" type="submit">Adicionar ao pré-bolão</button>
+            </form>
+
+            <div class="toggle-row">
+              <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+                <input type="checkbox" id="chkHalfReal" checked />
+                Preferir cotas múltiplas de R$ 0,50
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>Participantes (<span id="countParticipants">0</span>)</span>
+              <span class="muted" id="syncTime" style="font-weight:400; font-size:0.78rem;"></span>
+            </h2>
+            <div id="emptyParticipants" class="muted">Nenhum participante cadastrado ainda.</div>
+            <ul class="participant-list" id="participantList"></ul>
+          </div>
+        </div>
+
+        <!-- Coluna direita: Resultados e Planos -->
+        <div>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="label">Participantes</div>
+              <div class="value" id="kpiCount">0</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Total disponível</div>
+              <div class="value" id="kpiBudget">R$ 0,00</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Menor teto</div>
+              <div class="value" id="kpiMin">R$ 0,00</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Aproveitamento</div>
+              <div class="value" id="kpiUsage">0%</div>
+            </div>
+          </div>
+
+          <div id="alertsContainer"></div>
+
+          <div class="card">
+            <h2>
+              <span>Planos sugeridos (Regras Caixa)</span>
+              <button class="btn-secondary btn-sm" id="btnCopyWhatsapp" type="button" disabled>Copiar resumo WhatsApp</button>
+            </h2>
+
+            <div id="noPlanMsg" class="muted">
+              Adicione pelo menos 2 participantes com teto mínimo de R$ 7,00 para calcular os bolões oficiais.
+            </div>
+
+            <div id="planContent" class="hidden">
+              <div class="tabs" id="planTabs"></div>
+
+              <h3 style="margin: 12px 0 8px; font-size: 0.95rem;">1. O que registrar na lotérica</h3>
+              <div id="boloesContainer"></div>
+
+              <h3 style="margin: 18px 0 8px; font-size: 0.95rem;">2. Resumo do Pix (por pessoa)</h3>
+              <div style="overflow-x:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th class="num">Teto</th>
+                      <th class="num">Pagar</th>
+                      <th class="num">Cotas</th>
+                      <th class="num">Sobra</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pixTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /***************************************************************
+     * CONFIGURAÇÃO DA API (GOOGLE APPS SCRIPT)
+     * A chave da sala NÃO fica fixa aqui para não expor no GitHub.
+     * Compartilhe no WhatsApp com ?chave=**** no final da URL.
+     ***************************************************************/
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx74iqSQrNCtqcRB8TwhU3iueXGAqi0Ux9wepGAm5eBH7YjBTVxGWGtCuNAGxY2_JfG/exec';
+
+    // Regras oficiais da Mega-Sena (valores em centavos)
+    const CAIXA_RULES = [
+      { dezenas: 6,  precoJogo: 600,     minJogos: 3, maxJogos: 10, minCotas: 2, maxCotas: 8,   minValorCota: 700,   comb: 1 },
+      { dezenas: 7,  precoJogo: 4200,    minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 50,  minValorCota: 800,   comb: 7 },
+      { dezenas: 8,  precoJogo: 16800,   minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 800,   comb: 28 },
+      { dezenas: 9,  precoJogo: 50400,   minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 800,   comb: 84 },
+      { dezenas: 10, precoJogo: 126000,  minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 1260,  comb: 210 },
+      { dezenas: 11, precoJogo: 277200,  minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 2772,  comb: 462 },
+      { dezenas: 12, precoJogo: 554400,  minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 5544,  comb: 924 },
+      { dezenas: 13, precoJogo: 1029600, minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 10296, comb: 1716 },
+      { dezenas: 14, precoJogo: 1801800, minJogos: 1, maxJogos: 10, minCotas: 2, maxCotas: 100, minValorCota: 18018, comb: 3003 }
+    ];
+
+    const MIN_BOLAO_TOTAL = 1800; // R$ 18,00
+
+    // Estado da aplicação
+    const state = {
+      chave: '',
+      sandbox: false,
+      inscricoesAbertas: true,
+      remoteParticipants: [],
+      localParticipants: [],
+      preferHalfReal: true,
+      plans: [],
+      selectedPlanIdx: 0,
+      lastSync: null
+    };
+
+    // Utilitários
+    const $ = (id) => document.getElementById(id);
+
+    function formatBRL(cents) {
+      return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function getActiveParticipants() {
+      return state.sandbox ? state.localParticipants : state.remoteParticipants;
+    }
+
+    /***************************************************************
+     * COMUNICAÇÃO COM GOOGLE APPS SCRIPT (SEM ERRO DE CORS)
+     ***************************************************************/
+    async function fetchRemoteParticipants(chave, silent = false) {
+      const url = `${APPS_SCRIPT_URL}?chave=${encodeURIComponent(chave)}`;
+      const res = await fetch(url, { method: 'GET' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Falha ao autenticar.');
+
+      state.chave = chave;
+      state.inscricoesAbertas = Boolean(data.inscricoes_abertas);
+      state.remoteParticipants = (data.participantes || []).map((p, idx) => ({
+        id: `r_${idx}_${p.nome}`,
+        nome: String(p.nome),
+        tetoCents: Math.round(Number(p.teto) * 100)
+      }));
+      state.lastSync = new Date();
+      if (!silent) showToast('Lista sincronizada com a planilha.');
+      return data;
+    }
+
+    async function postRemoteParticipant(nome, tetoReais) {
+      // text/plain evita preflight OPTIONS (CORS) no Google Apps Script
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          chave: state.chave,
+          nome: nome,
+          teto: tetoReais
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Erro ao salvar na planilha.');
+
+      state.inscricoesAbertas = Boolean(data.inscricoes_abertas);
+      state.remoteParticipants = (data.participantes || []).map((p, idx) => ({
+        id: `r_${idx}_${p.nome}`,
+        nome: String(p.nome),
+        tetoCents: Math.round(Number(p.teto) * 100)
+      }));
+      state.lastSync = new Date();
+      return data;
+    }
+
+    /***************************************************************
+     * MOTOR DE OTIMIZAÇÃO (CASCATA + MÚLTIPLAS COTAS + BEAM SEARCH)
+     ***************************************************************/
+    function generateCandidatesForSubset(balances, subsetIndices, preferHalfReal) {
+      const n = subsetIndices.length;
+      if (n < 2) return [];
+
+      const subsetBalances = subsetIndices.map((i) => balances[i]);
+      const minBal = Math.min(...subsetBalances);
+      const totalBal = subsetBalances.reduce((a, b) => a + b, 0);
+      if (totalBal < MIN_BOLAO_TOTAL || minBal < 700) return [];
+
+      const candidates = [];
+
+      for (const rule of CAIXA_RULES) {
+        if (n > rule.maxCotas) continue;
+        if (minBal < rule.minValorCota) continue;
+
+        for (let j = rule.minJogos; j <= rule.maxJogos; j++) {
+          const totalCost = j * rule.precoJogo;
+          if (totalCost < MIN_BOLAO_TOTAL || totalCost > totalBal) continue;
+
+          const minC = Math.max(rule.minCotas, n);
+          const maxC = Math.min(rule.maxCotas, Math.floor(totalCost / rule.minValorCota));
+
+          for (let c = minC; c <= maxC; c++) {
+            if (totalCost % c !== 0) continue; // apenas divisão exata em centavos
+            const valorCota = totalCost / c;
+            if (valorCota < rule.minValorCota || valorCota > minBal) continue;
+            if (preferHalfReal && valorCota % 50 !== 0) continue;
+
+            // Verifica se o grupo consegue absorver todas as c cotas
+            let maxPossibleQuotas = 0;
+            for (const b of subsetBalances) {
+              maxPossibleQuotas += Math.floor(b / valorCota);
+            }
+            if (maxPossibleQuotas < c) continue;
+
+            // Distribui 1 cota base para cada participante e nivela o restante de cima para baixo
+            const alloc = {};
+            const rem = {};
+            for (const idx of subsetIndices) {
+              alloc[idx] = 1;
+              rem[idx] = balances[idx] - valorCota;
+            }
+
+            let left = c - n;
+            while (left > 0) {
+              let bestIdx = -1;
+              let bestRem = -1;
+              for (const idx of subsetIndices) {
+                if (rem[idx] >= valorCota && rem[idx] > bestRem) {
+                  bestRem = rem[idx];
+                  bestIdx = idx;
+                }
+              }
+              if (bestIdx === -1) break;
+              alloc[bestIdx] += 1;
+              rem[bestIdx] -= valorCota;
+              left--;
+            }
+
+            if (left > 0) continue;
+
+            // Heurística para pré-filtrar candidatos dominados dentro da mesma camada
+            candidates.push({
+              dezenas: rule.dezenas,
+              jogos: j,
+              cotas: c,
+              valorCota,
+              totalCost,
+              combinacoes: j * rule.comb,
+              alloc
+            });
+          }
+        }
+      }
+
+      // Mantém diversidade: melhores por valor gasto, por dezenas e por menor cota
+      candidates.sort((a, b) => (b.totalCost - a.totalCost) || (b.dezenas - a.dezenas));
+
+      const picked = [];
+      const seen = new Set();
+      for (const cand of candidates) {
+        const key = `${cand.dezenas}_${cand.totalCost}_${cand.valorCota}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          picked.push(cand);
+        }
+        if (picked.length >= 28) break;
+      }
+      return picked;
+    }
+
+    function runSolver(participants, preferHalfReal) {
+      const eligible = participants.filter((p) => p.tetoCents >= 700);
+      if (eligible.length < 2) {
+        return { plans: [], barrier9at7: false, nextStepHint: null };
+      }
+
+      const initialBalances = eligible.map((p) => p.tetoCents);
+      const totalBudget = initialBalances.reduce((a, b) => a + b, 0);
+      const minInitial = Math.min(...initialBalances);
+
+      // Detecta barreira dos R$ 7,00 com 9 ou mais pessoas
+      const barrier9at7 = eligible.length >= 9 && minInitial < 800;
+
+      const MAX_LAYERS = 4;
+      const BEAM_WIDTH = 18;
+
+      let beam = [{
+        balances: initialBalances,
+        boloes: [],
+        spent: 0,
+        maxDezenas: 0,
+        weightedDezenas: 0
+      }];
+
+      const completed = [];
+
+      for (let layer = 0; layer < MAX_LAYERS; layer++) {
+        const nextBeam = [];
+
+        for (const node of beam) {
+          const activeIndices = [];
+          for (let i = 0; i < node.balances.length; i++) {
+            if (node.balances[i] >= 700) activeIndices.push(i);
+          }
+
+          if (activeIndices.length < 2) {
+            if (node.boloes.length > 0) completed.push(node);
+            continue;
+          }
+
+          // Define subconjuntos a testar nesta camada
+          const subsets = [];
+          if (layer === 0 && !barrier9at7) {
+            // Camada 1 inclusiva: tenta incluir todos os elegíveis
+            subsets.push(activeIndices);
+          } else {
+            // Camadas seguintes (ou quando há barreira 9+ a R$ 7): testa todos os ativos e também pisos maiores
+            subsets.push(activeIndices);
+            const uniqueFloors = [...new Set(activeIndices.map((i) => node.balances[i]))]
+              .sort((a, b) => a - b)
+              .slice(1, 5);
+            for (const floor of uniqueFloors) {
+              const sub = activeIndices.filter((i) => node.balances[i] >= floor);
+              if (sub.length >= 2) subsets.push(sub);
+            }
+          }
+
+          let expanded = false;
+          for (const sub of subsets) {
+            const cands = generateCandidatesForSubset(node.balances, sub, preferHalfReal);
+            for (const cand of cands) {
+              expanded = true;
+              const newBalances = [...node.balances];
+              for (const [idxStr, q] of Object.entries(cand.alloc)) {
+                newBalances[Number(idxStr)] -= q * cand.valorCota;
+              }
+              const newState = {
+                balances: newBalances,
+                boloes: [...node.boloes, cand],
+                spent: node.spent + cand.totalCost,
+                maxDezenas: Math.max(node.maxDezenas, cand.dezenas),
+                weightedDezenas: node.weightedDezenas + cand.dezenas * cand.totalCost
+              };
+              nextBeam.push(newState);
+              completed.push(newState);
+            }
+          }
+
+          if (!expanded && node.boloes.length > 0) {
+            completed.push(node);
+          }
+        }
+
+        if (nextBeam.length === 0) break;
+
+        // Poda de feixe mantendo os melhores por gasto + diversidade por concentração
+        const dedup = new Map();
+        for (const s of nextBeam) {
+          const sig = s.boloes.map((b) => `${b.dezenas}x${b.jogos}/${b.cotas}`).join('|');
+          if (!dedup.has(sig)) dedup.set(sig, s);
+        }
+
+        const uniqueNext = [...dedup.values()];
+        uniqueNext.sort((a, b) =>
+          (b.spent - a.spent) ||
+          (a.boloes.length - b.boloes.length) ||
+          (b.weightedDezenas - a.weightedDezenas)
+        );
+        beam = uniqueNext.slice(0, BEAM_WIDTH);
+      }
+
+      if (completed.length === 0) {
+        return { plans: [], barrier9at7, nextStepHint: null };
+      }
+
+      // Se houver planos com todos incluídos na camada 1, prioriza-os
+      const allPlans = completed.map((s) => ({
+        ...s,
+        usagePct: (s.spent / totalBudget) * 100,
+        sig: s.boloes.map((b) => `${b.dezenas}x${b.jogos}/${b.cotas}`).join('|')
+      }));
+
+      // Extrai até 3 planos da Fronteira de Pareto
+      const chosen = [];
+      const usedSigs = new Set();
+
+      const pickBest = (label, subtitle, comparator) => {
+        const sorted = [...allPlans].sort(comparator);
+        const best = sorted[0];
+        if (best && !usedSigs.has(best.sig)) {
+          usedSigs.add(best.sig);
+          chosen.push({ label, subtitle, ...best });
+        }
+      };
+
+      // 1. Mais Simples: menor número de bolões (com pelo menos 70% do melhor aproveitamento)
+      const maxSpent = Math.max(...allPlans.map((p) => p.spent));
+      const viableSimple = allPlans.filter((p) => p.spent >= maxSpent * 0.70);
+      const minBoloesCount = Math.min(...viableSimple.map((p) => p.boloes.length));
+      const bestSimple = viableSimple
+        .filter((p) => p.boloes.length === minBoloesCount)
+        .sort((a, b) => (b.spent - a.spent) || (b.weightedDezenas - a.weightedDezenas))[0];
+
+      if (bestSimple) {
+        usedSigs.add(bestSimple.sig);
+        chosen.push({
+          label: 'Mais Simples',
+          subtitle: `${bestSimple.boloes.length} ${bestSimple.boloes.length === 1 ? 'bolão' : 'bolões'} • ${bestSimple.usagePct.toFixed(1)}% usado`,
+          ...bestSimple
+        });
+      }
+
+      // 2. Mais Eficiente: maior aproveitamento do orçamento
+      pickBest(
+        'Mais Eficiente',
+        '',
+        (a, b) => (b.spent - a.spent) || (a.boloes.length - b.boloes.length) || (b.weightedDezenas - a.weightedDezenas)
+      );
+
+      // 3. Mais Concentrado: maior quantidade de dezenas no volante (com aproveitamento razoável)
+      const viableConc = allPlans.filter((p) => p.spent >= maxSpent * 0.80);
+      if (viableConc.length > 0) {
+        viableConc.sort((a, b) =>
+          (b.maxDezenas - a.maxDezenas) ||
+          (b.weightedDezenas - a.weightedDezenas) ||
+          (b.spent - a.spent)
+        );
+        const bestConc = viableConc[0];
+        if (bestConc && !usedSigs.has(bestConc.sig)) {
+          usedSigs.add(bestConc.sig);
+          chosen.push({
+            label: 'Mais Concentrado',
+            subtitle: `Até ${bestConc.maxDezenas} dezenas • ${bestConc.usagePct.toFixed(1)}% usado`,
+            ...bestConc
+          });
+        }
+      }
+
+      // Atualiza subtítulos
+      for (const p of chosen) {
+        if (!p.subtitle) {
+          p.subtitle = `${p.boloes.length} ${p.boloes.length === 1 ? 'bolão' : 'bolões'} • ${p.usagePct.toFixed(1)}% usado`;
+        }
+      }
+
+      // Alerta de Degrau Próximo (baseado no plano mais eficiente)
+      const bestEff = [...allPlans].sort((a, b) => b.spent - a.spent)[0];
+      let nextStepHint = null;
+      if (bestEff && bestEff.usagePct < 98) {
+        const leftover = totalBudget - bestEff.spent;
+        const stepTargets = [
+          { cost: 4200, desc: 'mais 1 jogo de 7 dezenas (R$ 42,00)' },
+          { cost: 16800, desc: 'um volante de 8 dezenas (R$ 168,00)' },
+          { cost: 50400, desc: 'um volante de 9 dezenas (R$ 504,00)' }
+        ];
+        for (const t of stepTargets) {
+          const diff = t.cost - leftover;
+          if (diff > 0 && diff <= 2400) {
+            nextStepHint = `Sobra atual de ${formatBRL(leftover)}. Se o grupo inteirar mais ${formatBRL(diff)}, destrava ${t.desc}.`;
+            break;
+          }
+        }
+      }
+
+      return { plans: chosen, eligible, barrier9at7, nextStepHint };
+    }
+
+    /***************************************************************
+     * RENDERIZAÇÃO DA INTERFACE
+     ***************************************************************/
+    function renderAll() {
+      const participants = getActiveParticipants();
+
+      // Status bar
+      const modeBadge = $('modeBadge');
+      if (state.sandbox) {
+        modeBadge.textContent = 'Modo Simulação Local';
+        modeBadge.className = 'badge warn';
+      } else {
+        modeBadge.textContent = state.inscricoesAbertas ? 'Conectado à Planilha' : 'Inscrições Encerradas';
+        modeBadge.className = state.inscricoesAbertas ? 'badge' : 'badge danger';
+      }
+
+      $('sandboxBanner').classList.toggle('hidden', !state.sandbox);
+      $('closedBanner').classList.toggle('hidden', state.sandbox || state.inscricoesAbertas);
+      $('btnToggleSandbox').textContent = state.sandbox ? 'Voltar à Planilha' : 'Simular localmente';
+      $('btnRefresh').classList.toggle('hidden', state.sandbox || !state.chave);
+      $('btnToggleSandbox').classList.toggle('hidden', !state.chave && !state.sandbox);
+
+      // Bloqueia formulário se inscrições estiverem fechadas no modo remoto
+      const formLocked = !state.sandbox && !state.inscricoesAbertas;
+      $('inputNome').disabled = formLocked;
+      $('inputTeto').disabled = formLocked;
+      $('btnSubmit').disabled = formLocked;
+      $('formTitle').textContent = state.sandbox ? 'Adicionar participante (simulação)' : 'Registrar minha participação';
+
+      // Lista de participantes
+      $('countParticipants').textContent = participants.length;
+      $('emptyParticipants').classList.toggle('hidden', participants.length > 0);
+      $('syncTime').textContent = !state.sandbox && state.lastSync
+        ? `Atualizado às ${state.lastSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+        : (state.sandbox ? 'Local' : '');
+
+      const ul = $('participantList');
+      ul.innerHTML = '';
+      participants.forEach((p, idx) => {
+        const li = document.createElement('li');
+        li.className = 'participant-item';
+        li.innerHTML = `
+          <span class="participant-name">${escapeHtml(p.nome)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="participant-val">${formatBRL(p.tetoCents)}</span>
+            ${state.sandbox ? `<button type="button" class="btn-danger-ghost" data-remove="${idx}" title="Remover">✕</button>` : ''}
+          </div>
+        `;
+        ul.appendChild(li);
+      });
+
+      // KPIs básicos
+      const totalCents = participants.reduce((acc, p) => acc + p.tetoCents, 0);
+      const minCents = participants.length > 0 ? Math.min(...participants.map((p) => p.tetoCents)) : 0;
+      $('kpiCount').textContent = participants.length;
+      $('kpiBudget').textContent = formatBRL(totalCents);
+      $('kpiMin').textContent = formatBRL(minCents);
+
+      // Roda o solver
+      let result = runSolver(participants, state.preferHalfReal);
+      // Fallback automático se múltiplos de R$ 0,50 não encontrarem plano
+      let usedFallbackExact = false;
+      if (result.plans.length === 0 && state.preferHalfReal && participants.filter((p) => p.tetoCents >= 700).length >= 2) {
+        result = runSolver(participants, false);
+        usedFallbackExact = result.plans.length > 0;
+      }
+
+      state.plans = result.plans;
+      if (state.selectedPlanIdx >= state.plans.length) state.selectedPlanIdx = 0;
+
+      // Alertas
+      const alerts = [];
+      const belowMin = participants.filter((p) => p.tetoCents < 700);
+      if (belowMin.length > 0) {
+        alerts.push({
+          type: 'danger',
+          text: `${belowMin.length} participante(s) com valor abaixo do piso oficial da Caixa (R$ 7,00): ${belowMin.map((p) => escapeHtml(p.nome)).join(', ')}.`
+        });
+      }
+      if (result.barrier9at7) {
+        alerts.push({
+          type: 'warn',
+          text: 'Atenção: com 9 ou mais pessoas no mesmo bolão, a Caixa exige 7+ dezenas e cota mínima de R$ 8,00. O solver dividiu o grupo para respeitar a regra.'
+        });
+      }
+      if (usedFallbackExact) {
+        alerts.push({
+          type: 'info',
+          text: 'Não houve combinação exata em múltiplos de R$ 0,50; exibindo divisões exatas em centavos.'
+        });
+      }
+      if (result.nextStepHint) {
+        alerts.push({ type: 'info', text: `Degrau próximo: ${result.nextStepHint}` });
+      }
+
+      $('alertsContainer').innerHTML = alerts
+        .map((a) => `<div class="alert ${a.type}">${a.text}</div>`)
+        .join('');
+
+      // Planos
+      const hasPlans = state.plans.length > 0;
+      $('noPlanMsg').classList.toggle('hidden', hasPlans);
+      $('planContent').classList.toggle('hidden', !hasPlans);
+      $('btnCopyWhatsapp').disabled = !hasPlans;
+
+      if (!hasPlans) {
+        $('kpiUsage').textContent = '0%';
+        return;
+      }
+
+      // Abas dos planos
+      const tabsEl = $('planTabs');
+      tabsEl.innerHTML = '';
+      state.plans.forEach((plan, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab-btn ${idx === state.selectedPlanIdx ? 'active' : ''}`;
+        btn.innerHTML = `${plan.label}<small>${plan.subtitle}</small>`;
+        btn.onclick = () => {
+          state.selectedPlanIdx = idx;
+          renderAll();
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      const currentPlan = state.plans[state.selectedPlanIdx];
+      $('kpiUsage').textContent = `${currentPlan.usagePct.toFixed(1)}%`;
+
+      // 1. Lista de bolões para a lotérica
+      const boloesEl = $('boloesContainer');
+      boloesEl.innerHTML = '';
+      currentPlan.boloes.forEach((b, idx) => {
+        const chipsHtml = Object.entries(b.alloc)
+          .map(([pIdx, q]) => {
+            const p = result.eligible[Number(pIdx)];
+            return `<span class="chip"><strong>${escapeHtml(p.nome)}</strong>: ${q} ${q === 1 ? 'cota' : 'cotas'} (${formatBRL(q * b.valorCota)})</span>`;
+          })
+          .join('');
+
+        const div = document.createElement('div');
+        div.className = 'bolao-box';
+        div.innerHTML = `
+          <div class="bolao-header">
+            <span class="bolao-title">Bolão ${idx + 1}: ${b.jogos} ${b.jogos === 1 ? 'jogo' : 'jogos'} de ${b.dezenas} dezenas</span>
+            <span class="bolao-meta">${b.cotas} cotas de <strong>${formatBRL(b.valorCota)}</strong> • Total <strong>${formatBRL(b.totalCost)}</strong></span>
+          </div>
+          <div class="muted">${b.combinacoes.toLocaleString('pt-BR')} combinações equivalentes de 6 dezenas</div>
+          <div class="chips">${chipsHtml}</div>
+        `;
+        boloesEl.appendChild(div);
+      });
+
+      // 2. Tabela do Pix por pessoa
+      const tbody = $('pixTableBody');
+      tbody.innerHTML = '';
+      result.eligible.forEach((p, idx) => {
+        let cotasTotal = 0;
+        let pagarCents = 0;
+        currentPlan.boloes.forEach((b) => {
+          const q = b.alloc[idx] || 0;
+          cotasTotal += q;
+          pagarCents += q * b.valorCota;
+        });
+        const sobraCents = p.tetoCents - pagarCents;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(p.nome)}</strong></td>
+          <td class="num">${formatBRL(p.tetoCents)}</td>
+          <td class="num" style="color:var(--primary); font-weight:700;">${formatBRL(pagarCents)}</td>
+          <td class="num">${cotasTotal}</td>
+          <td class="num">${formatBRL(sobraCents)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function buildWhatsappSummary() {
+      const participants = getActiveParticipants();
+      const eligible = participants.filter((p) => p.tetoCents >= 700);
+      const plan = state.plans[state.selectedPlanIdx];
+      if (!plan) return '';
+
+      const lines = [
+        `*PRÉ-BOLÃO MEGA DA VIRADA 2026*`,
+        `Plano: *${plan.label}* (${plan.usagePct.toFixed(1)}% do orçamento)`,
+        `Total a apostar: *${formatBRL(plan.spent)}*`,
+        ``,
+        `*Bolões na lotérica:*`
+      ];
+
+      plan.boloes.forEach((b, i) => {
+        lines.push(`• Bolão ${i + 1}: ${b.jogos}x ${b.dezenas} dezenas | ${b.cotas} cotas de ${formatBRL(b.valorCota)} (Total ${formatBRL(b.totalCost)})`);
+      });
+
+      lines.push(``, `*Valor no Pix por pessoa:*`);
+      eligible.forEach((p, idx) => {
+        let cotas = 0;
+        let pagar = 0;
+        plan.boloes.forEach((b) => {
+          const q = b.alloc[idx] || 0;
+          cotas += q;
+          pagar += q * b.valorCota;
+        });
+        const sobra = p.tetoCents - pagar;
+        const sobraTxt = sobra > 0 ? ` (sobra ${formatBRL(sobra)})` : '';
+        lines.push(`• ${p.nome}: *${formatBRL(pagar)}* — ${cotas} ${cotas === 1 ? 'cota' : 'cotas'}${sobraTxt}`);
+      });
+
+      return lines.join('\n');
+    }
+
+    /***************************************************************
+     * EVENTOS E INICIALIZAÇÃO
+     ***************************************************************/
+    $('gateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const chave = $('gateKeyInput').value.trim();
+      const errEl = $('gateError');
+      errEl.classList.add('hidden');
+      try {
+        await fetchRemoteParticipants(chave, true);
+        const url = new URL(window.location.href);
+        url.searchParams.set('chave', chave);
+        window.history.replaceState({}, '', url);
+        $('gateView').classList.add('hidden');
+        $('appView').classList.remove('hidden');
+        renderAll();
+      } catch (err) {
+        errEl.textContent = err.message || 'Chave inválida.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    $('btnGateSandbox').addEventListener('click', () => {
+      state.sandbox = true;
+      state.localParticipants = [
+        { id: 's1', nome: 'Ana', tetoCents: 2000 },
+        { id: 's2', nome: 'Bruno', tetoCents: 5000 },
+        { id: 's3', nome: 'Carla', tetoCents: 5000 },
+        { id: 's4', nome: 'Diego', tetoCents: 10000 }
+      ];
+      $('gateView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      renderAll();
+    });
+
+    $('addForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = $('inputNome').value.trim();
+      const tetoReais = Number($('inputTeto').value);
+      const fb = $('formFeedback');
+      fb.classList.add('hidden');
+
+      if (nome.length < 2 || !isFinite(tetoReais) || tetoReais < 7) {
+        fb.className = 'alert danger';
+        fb.textContent = 'Informe um nome válido e um teto de pelo menos R$ 7,00.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (state.sandbox) {
+        state.localParticipants.push({
+          id: `l_${Date.now()}`,
+          nome,
+          tetoCents: Math.round(tetoReais * 100)
+        });
+        $('inputNome').value = '';
+        $('inputTeto').value = '';
+        $('inputNome').focus();
+        renderAll();
+        return;
+      }
+
+      const btn = $('btnSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Salvando na planilha...';
+      try {
+        await postRemoteParticipant(nome, tetoReais);
+        $('inputNome').value = '';
+        $('inputTeto').value = '';
+        fb.className = 'alert info';
+        fb.textContent = `${nome} adicionado(a) com sucesso!`;
+        fb.classList.remove('hidden');
+        renderAll();
+      } catch (err) {
+        fb.className = 'alert danger';
+        fb.textContent = err.message || 'Erro ao salvar.';
+        fb.classList.remove('hidden');
+      } finally {
+        btn.disabled = !state.inscricoesAbertas;
+        btn.textContent = 'Adicionar ao pré-bolão';
+      }
+    });
+
+    $('participantList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove]');
+      if (!btn || !state.sandbox) return;
+      const idx = Number(btn.getAttribute('data-remove'));
+      state.localParticipants.splice(idx, 1);
+      renderAll();
+    });
+
+    $('chkHalfReal').addEventListener('change', (e) => {
+      state.preferHalfReal = e.target.checked;
+      renderAll();
+    });
+
+    $('btnRefresh').addEventListener('click', async () => {
+      if (!state.chave) return;
+      const btn = $('btnRefresh');
+      btn.disabled = true;
+      try {
+        await fetchRemoteParticipants(state.chave);
+        renderAll();
+      } catch (err) {
+        showToast(err.message || 'Erro ao atualizar.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $('btnToggleSandbox').addEventListener('click', () => {
+      state.sandbox = !state.sandbox;
+      if (state.sandbox) {
+        state.localParticipants = state.remoteParticipants.map((p) => ({ ...p }));
+      }
+      renderAll();
+    });
+
+    $('btnCopyWhatsapp').addEventListener('click', async () => {
+      const text = buildWhatsappSummary();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Resumo copiado para colar no WhatsApp!');
+      } catch (_) {
+        prompt('Copie o resumo abaixo:', text);
+      }
+    });
+
+    // Boot
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const chaveUrl = (params.get('chave') || '').trim();
+
+      if (chaveUrl) {
+        try {
+          await fetchRemoteParticipants(chaveUrl, true);
+          $('appView').classList.remove('hidden');
+          renderAll();
+          return;
+        } catch (err) {
+          $('gateError').textContent = err.message || 'Chave da URL inválida.';
+          $('gateError').classList.remove('hidden');
+        }
+      }
+
+      $('modeBadge').textContent = 'Aguardando chave';
+      $('modeBadge').className = 'badge warn';
+      $('gateView').classList.remove('hidden');
+    })();
+  </script>
+</body>
+</html>
